@@ -83,24 +83,6 @@ static void installEventTap(void) {
     CFRelease(source);
 }
 
-// A template image follows the menu bar's light and dark appearance.
-static NSImage *trackpadIcon(void) {
-    NSImage *image = [NSImage imageWithSize:NSMakeSize(18, 18) flipped:NO
-                            drawingHandler:^BOOL(NSRect bounds) {
-        [NSColor.blackColor setStroke];
-        NSBezierPath *outline = [NSBezierPath bezierPathWithRoundedRect:NSMakeRect(1, 2.5, 16, 13)
-                                                               xRadius:2.5 yRadius:2.5];
-        outline.lineWidth = 1.5;
-        [outline stroke];
-        [NSBezierPath strokeLineFromPoint:NSMakePoint(1.5, 6) toPoint:NSMakePoint(16.5, 6)];
-        [NSBezierPath strokeLineFromPoint:NSMakePoint(9, 2.5) toPoint:NSMakePoint(9, 6)];
-        return YES;
-    }];
-    image.template = YES;
-    image.accessibilityDescription = @"TFT Tap";
-    return image;
-}
-
 @interface Controller : NSObject <NSApplicationDelegate>
 @property (strong) NSStatusItem *item;
 @property (strong) NSMenuItem *status;
@@ -129,9 +111,34 @@ static NSImage *trackpadIcon(void) {
     [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:url]];
 }
 
+// Reopening from Finder also works when the menu bar is crowded.
+- (BOOL)applicationShouldHandleReopen:(NSApplication *)app hasVisibleWindows:(BOOL)visible {
+    [self refresh];
+    NSStatusItem *icon = self.item;
+    icon.visible = YES;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [icon.menu popUpMenuPositioningItem:nil atLocation:NSEvent.mouseLocation inView:nil];
+    });
+    return NO;
+}
+
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
+    // Ask AppKit for a slot near the clock on first launch. A saved position wins.
+    [NSUserDefaults.standardUserDefaults registerDefaults:@{
+        @"NSStatusItem Preferred Position TFTTapRight": @160
+    }];
     self.item = [NSStatusBar.systemStatusBar statusItemWithLength:NSSquareStatusItemLength];
-    self.item.button.image = trackpadIcon();
+    self.item.autosaveName = @"TFTTapRight";
+    self.item.visible = YES;
+    self.item.button.accessibilityLabel = @"TFT Tap";
+    self.item.button.imagePosition = NSImageOnly;
+    self.item.button.image = [NSImage imageWithSystemSymbolName:@"rectangle.and.hand.point.up.left"
+                                                accessibilityDescription:@"TFT Tap"]
+        ?: [NSImage imageWithSystemSymbolName:@"hand.tap" accessibilityDescription:@"TFT Tap"];
+    if (!self.item.button.image) {
+        self.item.button.imagePosition = NSNoImage;
+        self.item.button.title = @"T";
+    }
     NSMenu *menu = [NSMenu new];
     self.status = [menu addItemWithTitle:@"TFT Tap" action:nil keyEquivalent:@""];
     self.counter = [menu addItemWithTitle:@"" action:nil keyEquivalent:@""];
