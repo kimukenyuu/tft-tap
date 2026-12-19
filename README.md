@@ -16,7 +16,15 @@ If a physical trackpad click works in TFT but a tap often does nothing, try TFT 
 2. Open TFT Tap and grant access in **System Settings → Privacy & Security → Accessibility**.
 3. Enable **Tap to click** and two-finger **Secondary click** under **Trackpad → Point & Click**. Try a two-finger tap in TFT.
 
-The download is ad hoc signed and has no Apple notarization. macOS may block it. If you prefer, review the source and build it locally.
+### If macOS blocks the first launch
+
+TFT Tap is ad hoc signed and has not been notarized by Apple. If macOS says Apple cannot verify that the app is free of malware, continue only if you trust the source and have verified your download against the [release checksum](https://github.com/kimukenyuu/tft-tap/releases/tag/v1.0.0).
+
+1. Try opening **TFT Tap** from Applications, then dismiss the warning.
+2. Go to **System Settings → Privacy & Security**. Scroll down to **Security** and click **Open Anyway** next to TFT Tap.
+3. Authenticate if prompted, then click **Open** or **Open Anyway** to confirm. Continue with the Accessibility step above.
+
+**Stop if macOS reports malware or says the app is damaged.** Do not override those warnings. [Apple’s guide to opening apps safely](https://support.apple.com/en-us/102445)
 
 ## Build from source
 
