@@ -1,10 +1,22 @@
 # TFT Tap
 
+[![Download for macOS (Apple silicon)](https://img.shields.io/badge/Download_for_macOS-v1.0.0-1463D6?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/kimukenyuu/tft-tap/releases/download/v1.0.0/TFT-Tap.zip)
+
+**Apple silicon · macOS 13.3 or later** · [Release notes](https://github.com/kimukenyuu/tft-tap/releases/tag/v1.0.0)
+
 Use a light two-finger tap to right-click in the standalone **Teamfight Tactics** client on macOS.
 
 If a physical trackpad click works in TFT but a tap often does nothing, try TFT Tap. It runs in the menu bar and gives the game more time to register very short right-clicks.
 
-## Build and run
+## Install
+
+1. Download **TFT-Tap.zip** above, unzip it, and move **TFT Tap.app** to Applications.
+2. Open TFT Tap and grant access in **System Settings → Privacy & Security → Accessibility**.
+3. Enable **Tap to click** and two-finger **Secondary click** under **Trackpad → Point & Click**. Try a two-finger tap in TFT.
+
+The download is ad hoc signed and has no Apple notarization. macOS may block it. If you prefer, review the source and build it locally.
+
+## Build from source
 
 You need a Mac with Xcode or the Xcode Command Line Tools. The app uses Objective-C and macOS frameworks only. The original build was tested in-game on Apple silicon.
 
@@ -23,7 +35,7 @@ The build script runs the click policy tests, compiles for your Mac, and signs t
 
 ## Menu bar
 
-Click the trackpad icon to see the current status and the number of adjusted clicks. Hover over it for a quick status check.
+TFT Tap runs without a window. Click the hand icon in the menu bar to see the status and adjusted click count. If the icon is hidden, open TFT Tap again in Finder to show the same menu at the pointer. Choose **Quit TFT Tap** to stop the app.
 
 | Status | Meaning |
 | --- | --- |
