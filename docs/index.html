@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TFT Tap — Two-finger right-click for Teamfight Tactics on Mac</title>
+<meta name="description" content="A free, open-source macOS menu bar utility for short trackpad taps in the standalone Teamfight Tactics client.">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#101219;color:#f6f5f1;font:17px/1.55 system-ui,sans-serif;max-width:1140px;padding:0 5% 45px}a{color:#bcb2ff;text-underline-offset:4px}a:hover{color:white}header,nav,.brand{display:flex;align-items:center;gap:24px}header{justify-content:space-between;padding:26px 0}nav{font-size:14px}.brand{font-size:22px;font-weight:760;gap:11px;letter-spacing:-1px}.brand i{display:block;background:#b6ffcf;width:31px;height:31px;border-radius:9px;position:relative}.brand i:before,.brand i:after{content:"";position:absolute;background:#171923;border-radius:4px;width:5px;height:14px;top:10px;left:8px;transform:rotate(20deg)}.brand i:after{left:17px;top:6px}section,footer{border-top:1px solid #323541;padding:40px 0}main>section:first-child{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:4%;padding:72px 0}h1,h2,h3{line-height:1.08;letter-spacing:-.045em;margin:0 0 20px}h1{font-size:clamp(44px,5.7vw,76px)}h2{font-size:32px}h3{font-size:21px}p,li,footer{color:#c3c6d4}strong{color:#fff}small,footer{font-size:14px}small{display:block;color:#b5b8c8;margin-top:12px}.cta{display:inline-block;background:#b6ffcf;color:#101219;border-radius:12px;padding:14px 22px;font-weight:720;text-decoration:none;margin-top:10px}.cta:hover{background:white;color:black}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.steps b{display:block;color:#b6ffcf;margin-bottom:14px;font:600 15px monospace}svg{width:100%;height:auto}footer{padding-bottom:0}footer nav{flex-wrap:wrap}section:target h2{color:#b6ffcf}@media(max-width:740px){main>section:first-child,.steps{grid-template-columns:1fr;gap:22px}main>section:first-child{padding:36px 0}nav{gap:14px}header nav a:first-child{display:none}svg{max-width:380px;margin:auto}section{padding:30px 0}}
+</style>
+<header><div class="brand"><i></i>TFT Tap</div><nav><a href="#install">Install</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="https://github.com/kimukenyuu/tft-tap">GitHub ↗</a></nav></header>
+<main>
+<section><div><h1>Two fingers.<br>One light tap.</h1>
+<p>Move your Little Legend without pressing down on the trackpad. TFT Tap gives the standalone Teamfight Tactics client on Mac more time to register short right-clicks.</p>
+<a class="cta" href="https://github.com/kimukenyuu/tft-tap/releases/download/v1.0.0/TFT-Tap.zip">Download for macOS ↓</a>
+<small>Free · v1.0.0 · Apple silicon · macOS 13.3+</small>
+<small><a href="https://github.com/kimukenyuu/tft-tap/releases/tag/v1.0.0">Release notes &amp; checksum</a> · <a href="https://github.com/kimukenyuu/tft-tap#build-from-source">Build from source</a></small></div>
+<svg viewBox="0 0 440 360" role="img" aria-label="Two fingertips tapping a trackpad">
+<defs><linearGradient id="pad" x2="1" y2="1"><stop stop-color="#dcd7ff"/><stop offset="1" stop-color="#8d7fdc"/></linearGradient><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#434054"/></pattern></defs>
+<rect width="440" height="360" fill="url(#grid)"/>
+<g transform="translate(219 180) rotate(-12) skewX(9)"><rect x="-164" y="-108" width="328" height="236" rx="28" fill="#655aa2"/><rect x="-164" y="-117" width="328" height="236" rx="28" fill="url(#pad)" stroke="#eeeaff" stroke-width="2"/>
+<g fill="none" stroke="#534590" stroke-width="2"><circle cx="-44" cy="11" r="42"/><circle cx="46" cy="-12" r="42"/><circle cx="-44" cy="11" r="31"/><circle cx="46" cy="-12" r="31"/></g>
+<g fill="#b6ffcf" stroke="#242038" stroke-width="4"><circle cx="-44" cy="11" r="20"/><circle cx="46" cy="-12" r="20"/></g></g>
+<path d="M319 211l7 63 15-17 15 24 12-8-16-23 23-4z" fill="white" stroke="#171923" stroke-linejoin="round" stroke-width="5"/></svg></section>
+<section id="install"><h2>Get started</h2><div class="steps">
+<div><b>01</b><h3>Install the app</h3>Unzip TFT-Tap.zip and move TFT Tap to Applications. The build is ad hoc signed and has no Apple notarization. macOS may block it.</div>
+<div><b>02</b><h3>Allow access</h3>Open TFT Tap. In System Settings → Privacy &amp; Security → Accessibility, allow TFT Tap to adjust mouse events.</div>
+<div><b>03</b><h3>Try a tap</h3>In Trackpad → Point &amp; Click, enable Tap to click and two-finger Secondary click. Bring TFT to the front and tap with two fingers.</div></div>
+<p>Click the hand icon near the clock to see the status and click count or quit. If the icon is hidden, reopen TFT Tap in Finder to show the menu at your pointer.</p></section>
+<section><h2>What changes during a click?</h2>
+<p>The press passes through immediately. When a right-click lasts less than 12 ms without dragging and the same TFT process is active at both ends, TFT Tap delays the release by 60 ms. Another press ends that delay early. The app adds no extra presses and makes no gameplay decisions.</p>
+<p>The timing rule also applies to very short mouse clicks. A tap that macOS never sends cannot be recovered. <a href="https://github.com/kimukenyuu/tft-tap/tree/v1.0.0/Sources">Inspect the code ↗</a></p></section>
+<section id="privacy"><h2>Privacy Policy</h2>
+<p>TFT Tap uses macOS Accessibility access to observe right-button presses, drags and releases across your session and check the foreground app. It processes these events locally and keeps a count in memory until you quit. It does not log inputs, collect account information, access Riot APIs, or send data over the network.</p>
+<p>Quit the app to stop monitoring. To uninstall, delete the app and remove it from Accessibility settings. This page uses no analytics or tracking scripts. GitHub hosts this site and the downloads and may process request data under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>. Do not include private information in public issues.</p></section>
+<section id="terms"><h2>Terms of Use</h2>
+<p>TFT Tap is free software under the <a href="https://github.com/kimukenyuu/tft-tap/blob/v1.0.0/LICENSE">MIT License</a>. You may use, modify and distribute it subject to that license, including its copyright and permission notice requirements. It is provided as is, without warranty.</p>
+<p>Use the app only in accordance with <a href="https://www.riotgames.com/en/terms-of-service">Riot’s Terms of Service</a>. Riot approval has not been confirmed. Compatibility and account safety are not guaranteed.</p></section>
+</main>
+<footer><nav><a href="https://github.com/kimukenyuu/tft-tap/issues">Support &amp; feedback</a><a href="#terms">Terms of Use</a><a href="#privacy">Privacy Policy</a></nav>
+<p>TFT Tap is an independent project. Riot Games does not endorse it. The project does not represent the views of Riot Games or those who develop or manage its properties. Riot Games and its associated properties are trademarks or registered trademarks of Riot Games, Inc.</p></footer>
+</html>
