@@ -1,5 +1,7 @@
 # TFT Tap
 
+[Official website](https://kimukenyuu.github.io/tft-tap/)
+
 [![Download for macOS (Apple silicon)](https://img.shields.io/badge/Download_for_macOS-v1.0.0-1463D6?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/kimukenyuu/tft-tap/releases/download/v1.0.0/TFT-Tap.zip)
 
 **Apple silicon · macOS 13.3 or later** · [Release notes](https://github.com/kimukenyuu/tft-tap/releases/tag/v1.0.0)
