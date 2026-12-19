@@ -23,13 +23,16 @@ The build script runs the click policy tests, compiles for your Mac, and signs t
 
 ## Menu bar
 
-| Indicator | Meaning |
-| --- | --- |
-| **TFT ●** | The standalone TFT client is in front. |
-| **TFT ○** | Waiting for TFT. Other apps receive their usual clicks. |
-| **TFT !** | Check Accessibility permission. If already enabled, quit and reopen TFT Tap. |
+Click the trackpad icon to see the current status and the number of adjusted clicks. Hover over it for a quick status check.
 
-The counter shows how many releases TFT Tap delayed this session. It cannot tell whether the game accepted them. If it stays at zero, verify that the indicator turns solid in the game and that two-finger taps work in Finder. Run only one copy of TFT Tap at a time.
+| Status | Meaning |
+| --- | --- |
+| Active in TFT | The standalone TFT client is in front. |
+| Waiting for TFT | Other apps receive their usual clicks. |
+| Accessibility permission required | Allow TFT Tap in Accessibility settings. |
+| Connection failed | Quit and reopen TFT Tap after granting permission. |
+
+The counter shows how many releases TFT Tap delayed this session. It cannot tell whether the game accepted them. If it stays at zero, verify that the menu shows **Active in TFT** in the game and that two-finger taps work in Finder. Run only one copy of TFT Tap at a time.
 
 ## How it works
 
