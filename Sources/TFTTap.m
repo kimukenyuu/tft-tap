@@ -83,6 +83,24 @@ static void installEventTap(void) {
     CFRelease(source);
 }
 
+// A template image follows the menu bar's light and dark appearance.
+static NSImage *trackpadIcon(void) {
+    NSImage *image = [NSImage imageWithSize:NSMakeSize(18, 18) flipped:NO
+                            drawingHandler:^BOOL(NSRect bounds) {
+        [NSColor.blackColor setStroke];
+        NSBezierPath *outline = [NSBezierPath bezierPathWithRoundedRect:NSMakeRect(1, 2.5, 16, 13)
+                                                               xRadius:2.5 yRadius:2.5];
+        outline.lineWidth = 1.5;
+        [outline stroke];
+        [NSBezierPath strokeLineFromPoint:NSMakePoint(1.5, 6) toPoint:NSMakePoint(16.5, 6)];
+        [NSBezierPath strokeLineFromPoint:NSMakePoint(9, 2.5) toPoint:NSMakePoint(9, 6)];
+        return YES;
+    }];
+    image.template = YES;
+    image.accessibilityDescription = @"TFT Tap";
+    return image;
+}
+
 @interface Controller : NSObject <NSApplicationDelegate>
 @property (strong) NSStatusItem *item;
 @property (strong) NSMenuItem *status;
@@ -95,13 +113,13 @@ static void installEventTap(void) {
     if (!eventTap && trusted) installEventTap();
 
     BOOL active = eventTap && activeGamePID();
-    self.item.button.title = !eventTap ? @"TFT !" : active ? @"TFT ●" : @"TFT ○";
     if (!eventTap) {
         self.status.title = trusted ? @"Connection failed · Restart TFT Tap"
                                     : @"Accessibility permission required";
     } else {
         self.status.title = active ? @"Active in TFT" : @"Waiting for TFT";
     }
+    self.item.button.toolTip = [@"TFT Tap · " stringByAppendingString:self.status.title];
     self.counter.title = [NSString stringWithFormat:@"Clicks adjusted: %lu",
                           (unsigned long)adjustedCount];
 }
@@ -112,7 +130,8 @@ static void installEventTap(void) {
 }
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
-    self.item = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
+    self.item = [NSStatusBar.systemStatusBar statusItemWithLength:NSSquareStatusItemLength];
+    self.item.button.image = trackpadIcon();
     NSMenu *menu = [NSMenu new];
     self.status = [menu addItemWithTitle:@"TFT Tap" action:nil keyEquivalent:@""];
     self.counter = [menu addItemWithTitle:@"" action:nil keyEquivalent:@""];
